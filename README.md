@@ -35,3 +35,4 @@ pytest
 - **Reschedule policy**: `reschedule_session` rejects cancelled sessions, invalid ISO-8601 strings, and datetimes `<= meta.now`. The FAQ-quoted 12-hour notice / 3-per-month copy is treated as informational rather than a hard blocking rule.
 - **Open-ended progress bounds**: Supplying only `from` or only `to` in `get_progress` leaves the omitted bound open-ended; `from > to` returns `invalid_request`.
 - **Action log timestamps**: `actions_log.jsonl` records `meta.now` for consistency with the synthetic dataset and is cleared by `POST /reset`.
+- **Coach self-escalation**: `escalate_to_coach` does not block a coach from escalating for one of their own assigned students (e.g., to formally log something a mentor flagged). `coach_id` is always derived from the student's record, so this cannot be redirected to a different coach.
